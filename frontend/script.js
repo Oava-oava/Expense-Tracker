@@ -1,4 +1,11 @@
-const API_URL = "http://localhost:5000/api";
+const isLocal =
+  location.protocol === "file:" ||
+  location.hostname === "localhost" ||
+  location.hostname === "127.0.0.1";
+
+const API_URL = isLocal
+  ? "http://localhost:5000/api"
+  : "https://expense-tracker-tw7e.onrender.com/api";
 let editId = null; // track transaction being edited
 
 // ------------------- DASHBOARD -------------------
